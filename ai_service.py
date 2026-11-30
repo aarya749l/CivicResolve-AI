@@ -8,10 +8,14 @@ from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
-# Load local environment variables
+# Load API key and model configuration
 load_dotenv()
 
-# Get API key from environment or Streamlit Cloud Secrets
+MODEL_NAME = os.getenv(
+    "GEMINI_MODEL",
+    "gemini-3.8-flash"
+)
+
 API_KEY = (
     os.getenv("GEMINI_API_KEY")
     or os.getenv("GOOGLE_API_KEY")
@@ -20,11 +24,12 @@ API_KEY = (
 if not API_KEY:
     try:
         API_KEY = (
-            st.secrets.get("GOOGLE_API_KEY")
-            or st.secrets.get("GEMINI_API_KEY")
+            st.secrets.get("GEMINI_API_KEY")
+            or st.secrets.get("GOOGLE_API_KEY")
         )
     except Exception:
         API_KEY = None
+
 # Structured AI response
 class ComplaintAnalysis(BaseModel):
 
