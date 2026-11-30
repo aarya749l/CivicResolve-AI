@@ -1,4 +1,4 @@
-
+import streamlit as st
 import os
 from functools import lru_cache
 from pathlib import Path
@@ -26,14 +26,29 @@ MODEL_NAME = os.getenv(
 
 @lru_cache(maxsize=1)
 def _get_gemini_client() -> genai.Client:
-    api_key = os.getenv("GEMINI_API_KEY")
+
+    api_key = (
+        os.getenv("GEMINI_API_KEY")
+        or os.getenv("GOOGLE_API_KEY")
+    )
+
+    if not api_key:
+        try:
+            api_key = (
+                st.secrets.get("GEMINI_API_KEY")
+                or st.secrets.get("GOOGLE_API_KEY")
+            )
+        except Exception:
+            api_key = None
+
     if not api_key:
         raise RuntimeError(
             "GEMINI_API_KEY is not set. "
-            f"Please check this file: {ENV_FILE}"
+            "Please configure it in Streamlit Secrets."
         )
 
     return genai.Client(api_key=api_key)
+
 
 
 # ------------------------------------------------
