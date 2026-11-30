@@ -1,0 +1,25 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Local databases
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploaded complaint files
+uploads/
+uploaded_images/
+
+# Temporary files
+*.log
+.DS_Store
+Thumbs.db
