@@ -1,4 +1,4 @@
-
+import streamlit as st
 import os
 import mimetypes
 
@@ -8,15 +8,23 @@ from pydantic import BaseModel, Field
 from google import genai
 from google.genai import types
 
-# Load API key and model configuration
+# Load local environment variables
 load_dotenv()
 
-API_KEY = os.getenv("GEMINI_API_KEY")
-MODEL_NAME = os.getenv(
-    "GEMINI_MODEL",
-    "gemini-3.8-flash"
+# Get API key from environment or Streamlit Cloud Secrets
+API_KEY = (
+    os.getenv("GEMINI_API_KEY")
+    or os.getenv("GOOGLE_API_KEY")
 )
 
+if not API_KEY:
+    try:
+        API_KEY = (
+            st.secrets.get("GOOGLE_API_KEY")
+            or st.secrets.get("GEMINI_API_KEY")
+        )
+    except Exception:
+        API_KEY = None
 # Structured AI response
 class ComplaintAnalysis(BaseModel):
 
